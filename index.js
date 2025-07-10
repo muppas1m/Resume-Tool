@@ -492,7 +492,7 @@ function initializeKeyBoardShortcuts(){
      */
     document.addEventListener('keydown', function(e) {
         // Ctrl/Cmd + Enter to re-analyze
-        console.log(e.ctrlKey, e.key);
+        // console.log(e.ctrlKey, e.key);
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
             e.preventDefault();
             manualAnalyzeResume();
