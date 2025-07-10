@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Tailoring Tool</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/file-saver/2.0.5/FileSaver.min.js"></script>
+    <script type="module" src="./index.js" type="text/Javascript" defer></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Resume Tailoring Tool</h1>
+            <p>Optimize your resume by matching keywords with job descriptions</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="upload-section" id="uploadSection">
+                <div class="input-group">
+                    <h3>📝 Job Description</h3>
+                    <div id="jobDescription" class="rich-text-editor" contenteditable="true"></div>
+                </div>
+                
+                <div class="input-group">
+                    <h3>📄 Resume Upload</h3>
+                    <label class="file-upload">
+                        <button id="uploadTrigger"></button>
+                        <input type="file" id="resumeUpload" accept=".pdf,.docx" style="display: none;">
+                        <div class="file-upload-text">
+                            Click to upload resume (PDF or DOCX)<br>
+                            <small>Max size: 10MB</small>
+                        </div>
+                    </label>
+                    <div id="uploadStatus"></div>
+                </div>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 30px;">
+                <h3>🎯 Custom Keywords & Phrases</h3>
+                <p style="margin-bottom: 15px; color: #6c757d; font-style: italic;">
+                    <strong>Recommended:</strong> Enter specific keywords or phrases you want to match (comma-separated). 
+                    This gives you precise control over what gets highlighted and ensures ATS optimization. 
+                    If left empty, automatic extraction will be used but may include irrelevant words.
+                </p>
+                <textarea id="customKeywords" placeholder="e.g., Spring Boot, Machine Learning, Project Management, React.js, Data Analysis..."></textarea>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-primary" id="analyzeResumeBtn">🔍 Analyze Resume</button>
+                <button class="btn btn-secondary" id="clearHighlightsBtn">🧹 Clear Highlights</button>
+                <!-- <button class="btn btn-secondary" id="exportResumeBtn">📊 Export Resume</button> -->
+                <button class="btn btn-danger" id="deleteAppDataBtn">🗑️ Clear App</button>
+                
+                <div style="font-size: 0.9rem; color: #667eea; font-weight: 500; display: flex; align-items: center; gap: 5px;">
+                    <span id="extractionStatus">🤖 Smart Keyword Extraction</span>
+                </div>
+            </div>
+
+            <div class="comparison-container" id="comparisonContainer" style="display: none;">
+                <div class="text-panel jd-panel" id="jdPanel">
+                    <h4>
+                        <div id="jdAnalysis">
+                            <div tabindex="0">JD</div>|
+                            <div tabindex="0">KW</div>
+                        </div>
+                        <button class="collapse-btn" id="collapseJDBtn">
+                            ◀ Minimize
+                        </button>
+                    </h4>
+                    <div class="text-content" id="jdHighlighted"></div>
+                </div>
+
+                <!-- Draggable Divider -->
+                <div class="panel-divider" id="panelDivider"></div>
+                
+                <div class="text-panel resume-panel" id="resumePanel">
+                    <h4>
+                        <div>Resume (Highlighted)</div>
+                        <div class="match-rate-display">
+                            <span>Score: </span>
+                            <span id="miniMatchRateNumber">0%</span>
+
+                            <!-- loader  -->
+                            <div class="mini-loader-container hidden" id="miniLoader">
+                                <div class="mini-loader-bars">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </h4>
+                    <div class="text-content rich-text-editor" id="resumeHighlighted" contenteditable="true"></div>
+                </div>
+
+                <!-- Width indicator -->
+                <div class="width-indicator" id="widthIndicator">
+                    JD: 50% | Resume: 50%
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Context Menu -->
+    <div id="contextMenu" class="context-menu" style="display: none;">
+        <!-- Dynamic content will be populated by JavaScript -->
+    </div>
+</html>

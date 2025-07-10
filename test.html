@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML to Word Converter</title>
+    <script src="https://cdn.jsdelivr.net/npm/html-to-docx@1.8.0/dist/html-to-docx.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+</head>
+<body>
+    <h1>HTML to Word Converter</h1>
+
+    <div id="html-content" style="border: 1px solid #ccc; padding: 20px; margin-bottom: 20px;">
+        <h2>Welcome to your document!</h2>
+        <p>This is a paragraph with some <strong>bold</strong> and <em>italic</em> text.</p>
+        <ul>
+            <li>List item 1</li>
+            <li>List item 2</li>
+        </ul>
+        <img src="https://via.placeholder.com/150" alt="Placeholder Image">
+        <table>
+            <thead>
+                <tr>
+                    <th>Header 1</th>
+                    <th>Header 2</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Data 1</td>
+                    <td>Data 2</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <button id="convertButton">Convert HTML to Word</button>
+
+    <script>
+        document.getElementById('convertButton').addEventListener('click', async () => {
+            const htmlContent = document.getElementById('html-content').innerHTML;
+
+            try {
+                const fileBuffer = await htmlToDocx(htmlContent, null, {
+                    orientation: 'portrait',
+                    margins: {
+                        top: 720, // TWIPs (1/1440 of an inch)
+                        right: 720,
+                        bottom: 720,
+                        left: 720,
+                    },
+                    title: 'My Converted Document',
+                    creator: 'Vanilla JS',
+                });
+
+                // Save the generated DOCX file
+                saveAs(fileBuffer, 'converted_document.docx');
+                alert('Document converted and downloaded!');
+            } catch (error) {
+                console.error('Error converting HTML to DOCX:', error);
+                alert('An error occurred during conversion.');
+            }
+        });
+    </script>
+</body>
+</html>
