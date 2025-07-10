@@ -498,7 +498,7 @@ function initializeKeyBoardShortcuts(){
             manualAnalyzeResume();
         }
 
-        if((e.ctrlKey || e.metaKey) && e.key === 'Shift'){
+        if((e.ctrlKey || e.metaKey) && e.key === 'j'){
             if(jdWithHighLights.innerHTML && resumeWithHighLights.innerHTML){
                 toggleJDPanel();
             }
